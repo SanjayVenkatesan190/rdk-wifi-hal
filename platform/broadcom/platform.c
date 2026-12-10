@@ -417,7 +417,8 @@ INT wifi_startNeighborScan(INT apIndex, wifi_neighborScanMode_t scan_mode, INT d
     return wifi_hal_startNeighborScan(apIndex, scan_mode, dwell_time, chan_num, chan_list);
 }
 
-INT wifi_getNeighboringWiFiStatus(INT radio_index, wifi_neighbor_ap2_t **neighbor_ap_array,
+/* Not wifi_getNeighboringWiFiStatus: ccsp-hal exports that name too, and OneWifi calls it for the ccsp results */
+INT wifi_getNeighboringWiFiStatus_nl(INT radio_index, wifi_neighbor_ap2_t **neighbor_ap_array,
     UINT *output_array_size)
 {
     int ret;
